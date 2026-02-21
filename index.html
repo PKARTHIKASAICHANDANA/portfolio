@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangaram | Tech Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Reset & basic styling */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Inter', sans-serif; line-height:1.6; color:#333; background:#f9f9f9; scroll-behavior:smooth; }
+  a { color:#0a74da; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+
+  /* Header */
+  header { background:#0a74da; color:white; padding:100px 20px; text-align:center; }
+  header h1 { font-size:3em; animation: fadeInDown 1s ease forwards; }
+  header p { font-size:1.3em; margin-top:10px; opacity:0; animation: fadeInUp 1s 0.5s ease forwards; }
+
+  /* Sections */
+  section { padding:80px 20px; max-width:1000px; margin:auto; }
+  h2 { color:#0a74da; font-size:2em; margin-bottom:40px; text-align:center; position:relative; }
+  h2::after { content:''; width:60px; height:3px; background:#0a74da; display:block; margin:10px auto 0; border-radius:2px; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+
+  .card { background:white; padding:25px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1); transform:translateY(30px); opacity:0; transition: all 0.6s ease; }
+  .card.visible { transform:translateY(0); opacity:1; }
+
+  /* Footer */
+  footer { text-align:center; padding:20px; background:#eee; margin-top:50px; font-size:0.9em; }
+
+  /* Animations */
+  @keyframes fadeInDown { 0% { opacity:0; transform:translateY(-20px);} 100% {opacity:1; transform:translateY(0);} }
+  @keyframes fadeInUp { 0% { opacity:0; transform:translateY(20px);} 100% {opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Karthika</h1>
+  <p>Aspiring Tech Professional | Frontend & Backend Development Enthusiast</p>
+</header>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="card">HTML, CSS, JavaScript</div>
+    <div class="card">Python, PHP</div>
+    <div class="card">MySQL, MongoDB</div>
+    <div class="card">Git, GitHub</div>
+    <div class="card">React / Node.js basics</div>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Bachelor of Technology (B.Tech)</h3>
+      <p>Computer Science | Kakatiya Institute of Technology and Sciences | 2023-2027</p>
+    </div>
+    <div class="card">
+      <h3>Relevant Courses</h3>
+      <p>Data Structures, Web Development, DBMS, Algorithms</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience / Internships</h2>
+  <div class="grid">
+    <div class="card">No professional experience yet. Eager to learn and contribute in tech projects.</div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="grid">
+    <div class="card">Email: <a href="mailto:karthikachandana8@gmail.com">karthikachandana8@gmail.com</a></div>
+    <div class="card">LinkedIn: <a href="#">linkedin.com/in/yourprofile</a></div>
+    <div class="card">GitHub: <a href="#">github.com/Chandana848</a></div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Karthika. All rights reserved.
+</footer>
+
+<script>
+  // Scroll reveal animation
+  const cards = document.querySelectorAll('.card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {threshold:0.2});
+  cards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
